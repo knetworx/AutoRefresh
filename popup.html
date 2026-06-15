@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AutoRefresh</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>AutoRefresh</h1>
+    </header>
+
+    <!-- Current page card -->
+    <section class="card" id="current-card">
+      <div class="current-url" id="current-url" title="">…</div>
+
+      <div class="status" id="current-status">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">Not refreshing this page</span>
+      </div>
+
+      <div class="row">
+        <label for="current-interval">Refresh every</label>
+        <input type="number" id="current-interval" min="1" step="1" value="30" />
+        <span class="unit">seconds</span>
+      </div>
+
+      <div class="row">
+        <button id="enable-btn" class="primary">Enable for this page</button>
+      </div>
+      <p class="hint" id="current-hint"></p>
+    </section>
+
+    <!-- Saved filters -->
+    <section class="card">
+      <div class="section-head">
+        <h2>Saved filters</h2>
+        <button id="add-filter-btn" class="ghost" title="Add a new filter">+ Add</button>
+      </div>
+      <ul id="filter-list" class="filter-list"></ul>
+      <p class="empty" id="empty-msg" hidden>No filters yet. Enable AutoRefresh on a page above to create one.</p>
+    </section>
+
+    <footer>
+      <span class="legend">
+        Match types: <b>exact</b> URL beats <b>wildcard</b>/<b>regex</b>. Use
+        <code>*</code> as a wildcard.
+      </span>
+    </footer>
+
+    <!-- Row template for the filter list -->
+    <template id="filter-row-template">
+      <li class="filter-row">
+        <div class="filter-main">
+          <input type="checkbox" class="filter-enabled" title="Enabled" />
+          <input type="text" class="filter-pattern" placeholder="URL or pattern" />
+        </div>
+        <div class="filter-meta">
+          <select class="filter-type" title="Match type">
+            <option value="exact">exact</option>
+            <option value="wildcard">wildcard</option>
+            <option value="regex">regex</option>
+          </select>
+          <input type="number" class="filter-interval" min="1" step="1" title="Seconds" />
+          <span class="unit">s</span>
+          <button class="icon-btn delete-btn" title="Delete">✕</button>
+        </div>
+        <div class="filter-flags">
+          <span class="badge active-badge" hidden>active here</span>
+          <span class="badge invalid-badge" hidden>invalid pattern</span>
+        </div>
+      </li>
+    </template>
+
+    <script src="match.js"></script>
+    <script src="storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
